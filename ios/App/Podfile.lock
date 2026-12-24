@@ -1,19 +1,19 @@
 PODS:
-  - Capacitor (8.3.1):
+  - Capacitor (8.7.2):
     - CapacitorCordova
-  - CapacitorApp (8.1.0):
+  - CapacitorApp (8.1.3):
     - Capacitor
-  - CapacitorCordova (8.3.1)
-  - CapacitorDevice (8.0.2):
+  - CapacitorCordova (8.7.2)
+  - CapacitorDevice (8.0.4):
     - Capacitor
-  - CapacitorFilesystem (8.1.2):
+  - CapacitorFilesystem (8.1.7):
     - Capacitor
-    - IONFilesystemLib (~> 1.1.1)
+    - IONFilesystemLib (= 2.0.1)
   - CapacitorNativeBiometric (0.0.1):
     - Capacitor
-  - CapacitorShare (8.0.1):
+  - CapacitorShare (8.0.4):
     - Capacitor
-  - IONFilesystemLib (1.1.2)
+  - IONFilesystemLib (2.0.1)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
@@ -45,14 +45,14 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/share"
 
 SPEC CHECKSUMS:
-  Capacitor: 66895d1f43f02264d13e9eb1ea3fbc9c3e02224b
-  CapacitorApp: a4d8d936cc4390859a3766f141048abe55d4076f
-  CapacitorCordova: 9010447fe25e869705fcf525e5f490facde87608
-  CapacitorDevice: b50f119138a2b69a1e9213f4468d1e75e4239cca
-  CapacitorFilesystem: 7d3e3df84be4f0d999a5d6baa23aeb30c2de6450
-  CapacitorNativeBiometric: b47637a8cd349bdac014424bb4ddcae9ee5d4919
-  CapacitorShare: 8a565649d321a05a1ae8b525b2a9b4f2d92c70ce
-  IONFilesystemLib: 21a63377696b2d8fab5632ecfb7d2ac67bddb68a
+  Capacitor: 756f613756c20a647389107138cfcfa797224cb0
+  CapacitorApp: 028b948ac1334d15d330606014253adee91c10b4
+  CapacitorCordova: 2fb63c8d99489b99c7ffd547d8ed2274a3ea47e1
+  CapacitorDevice: d61571a82f6011fd4bdf7bf66002c929c78fd186
+  CapacitorFilesystem: 12a2ec0013f4fc6a8fcaee8f4cea9d5a498a91d0
+  CapacitorNativeBiometric: 78cf21304251a512e4597437325b5e9b0cd9f7b3
+  CapacitorShare: 6b4a66fd5e3426e375cf188abe4f651f04092f0a
+  IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
 
 PODFILE CHECKSUM: bd8ed363349fbce2ce1bd6f378ca0c15c6e4a2cb
 

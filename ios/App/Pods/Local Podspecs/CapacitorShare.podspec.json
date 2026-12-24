@@ -1,13 +1,13 @@
 {
   "name": "CapacitorShare",
-  "version": "8.0.1",
+  "version": "8.0.4",
   "summary": "The Share API provides methods for sharing content in any sharing-enabled apps the user may have installed.",
   "license": "MIT",
   "homepage": "https://capacitorjs.com",
   "authors": "Ionic <hi@ionicframework.com>",
   "source": {
     "git": "https://github.com/ionic-team/capacitor-plugins.git",
-    "tag": "@capacitor/share@8.0.1"
+    "tag": "@capacitor/share@8.0.4"
   },
   "source_files": [
     "ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}",
@@ -17,9 +17,7 @@
     "ios": "15.0"
   },
   "dependencies": {
-    "Capacitor": [
-
-    ]
+    "Capacitor": []
   },
   "swift_versions": "5.1",
   "swift_version": "5.1"

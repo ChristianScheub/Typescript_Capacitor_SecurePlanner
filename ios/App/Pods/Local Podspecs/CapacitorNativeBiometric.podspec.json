@@ -14,8 +14,6 @@
     "ios": "13.0"
   },
   "dependencies": {
-    "Capacitor": [
-
-    ]
+    "Capacitor": []
   }
 }
