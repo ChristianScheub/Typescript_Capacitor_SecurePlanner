@@ -5,6 +5,7 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+  workflow_call:   # started by release-on-merge.yml
 
 jobs:
   build-sign-deploy:
@@ -17,7 +18,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -25,8 +26,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Derive version (tag must match package.json)
+        run: node scripts/ciVersion.js
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build web app
         run: npm run build
@@ -37,6 +41,7 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
+      # VERSION_CODE / VERSION_NAME come from scripts/ciVersion.js via $GITHUB_ENV
       - name: Build AAB (release)
         working-directory: android
         run: ./gradlew bundleRelease
