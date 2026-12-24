@@ -30,8 +30,9 @@ const isPlainList = (text: string): boolean => {
   try {
     const data = JSON.parse(text);
     return "title" in data && "content" in data;
-  } catch (e) {
-    return false; // not JSON, so no list: the usual case for protected entries
+  } catch {
+    // not JSON, so no list: the usual case for protected entries
+    return false;
   }
 };
 
