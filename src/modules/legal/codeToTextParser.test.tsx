@@ -22,7 +22,7 @@ describe('CodeToTextParser Component', () => {
         render(<CodeToTextParser code={code} />);
         expect(screen.getByText(/Hello,/i)).toBeInTheDocument();
         expect(screen.getByText(/world/i)).toBeInTheDocument();
-        expect(screen.getByText(/world/i)).toHaveStyle('font-weight: bolder');
+        expect(screen.getByText(/world/i).tagName).toBe('STRONG');
     });
 
     it('should handle string with multiple bold tags correctly', () => {
@@ -30,10 +30,10 @@ describe('CodeToTextParser Component', () => {
         render(<CodeToTextParser code={code} />);
         expect(screen.getByText("This is a")).toBeInTheDocument();
         expect(screen.getByText("test")).toBeInTheDocument();
-        expect(screen.getByText("test")).toHaveStyle('font-weight: bolder');
+        expect(screen.getByText("test").tagName).toBe('STRONG');
         expect(screen.getByText("string with")).toBeInTheDocument();
         expect(screen.getByText("multiple")).toBeInTheDocument();
-        expect(screen.getByText("multiple")).toHaveStyle('font-weight: bolder');
+        expect(screen.getByText("multiple").tagName).toBe('STRONG');
         expect(screen.getByText("bold tags.")).toBeInTheDocument();
     });
     
@@ -42,7 +42,7 @@ describe('CodeToTextParser Component', () => {
         render(<CodeToTextParser code={code} />);
         expect(screen.getByText("Hello,")).toBeInTheDocument();
         expect(screen.getByText("world")).toBeInTheDocument();
-        expect(screen.getByText("world")).toHaveStyle('font-weight: bolder');
+        expect(screen.getByText("world").tagName).toBe('STRONG');
         expect(screen.getByText("!")).toBeInTheDocument();
         expect(screen.getByText("React!")).toBeInTheDocument();
     });
@@ -53,7 +53,7 @@ describe('CodeToTextParser Component', () => {
         expect(screen.getByText('Text before bold')).toBeInTheDocument();
         const boldText = screen.getByText('bold text');
         expect(boldText).toBeInTheDocument();
-        expect(boldText).toHaveStyle('font-weight: bolder');
+        expect(boldText.tagName).toBe('STRONG');
     });
 
     it('should handle absence of text before bold tag correctly', () => {
@@ -61,7 +61,7 @@ describe('CodeToTextParser Component', () => {
         render(<CodeToTextParser code={code} />);
         const boldText = screen.getByText('bold text');
         expect(boldText).toBeInTheDocument();
-        expect(boldText).toHaveStyle('font-weight: bolder');
+        expect(boldText.tagName).toBe('STRONG');
         expect(screen.queryByText('Text before bold')).toBeNull();
     });
 });

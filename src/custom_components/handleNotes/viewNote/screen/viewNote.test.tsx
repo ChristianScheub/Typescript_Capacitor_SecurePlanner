@@ -38,10 +38,10 @@ describe("ViewNote Component", () => {
       expect(screen.getByText("TestTitel")).toBeInTheDocument();
       expect(screen.getByText("second")).toBeInTheDocument();
 
-      const styleCard1 = window.getComputedStyle(screen.getByText("TestTitel"));
+      const styleCard1 = screen.getByText("TestTitel").style;
       expect(styleCard1.marginLeft).toBe("1vw");
 
-      const styleCard2 = window.getComputedStyle(screen.getByText("second"));
+      const styleCard2 = screen.getByText("second").style;
       expect(styleCard2.marginLeft).toBe("2vw");
     });
   });

@@ -13,7 +13,7 @@ describe("FloatingBtn Component", () => {
     );
     const button = utils.getByTestId("floating-btn");
     const icon = utils.getByTestId("icon");
-    const buttonStyles = window.getComputedStyle(utils.getByTestId("floating-btnDiv"));
+    const buttonStyles = utils.getByTestId("floating-btnDiv").style;
     return { button, icon, buttonStyles, ...utils };
   };
 

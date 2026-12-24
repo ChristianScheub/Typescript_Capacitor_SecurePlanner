@@ -21,11 +21,9 @@ const PasswordInput: React.FC<PasswordInputProps> = ({ onChange }) => {
       fullWidth
       margin="normal"
       onChange={onChange}
-      InputLabelProps={{
-        style: { color: "white" },
-      }}
-      InputProps={{
-        style: { color: "white" },
+      slotProps={{
+        inputLabel: { style: { color: "white" } },
+        input: { style: { color: "white" } },
       }}
       sx={{
         "& .MuiOutlinedInput-root": {
