@@ -78,6 +78,29 @@ export const handleExportAllClick = async () => {
   }
 };
 
+// Checks the whole file first, nothing is written if it does not fit
+const importContent = async (content: string, t: (key: string) => string) => {
+  const exported = readExportContent(content);
+  if (!exported) {
+    alert(t("settings_Dialog_ImportInvalidFile"));
+    return;
+  }
+  const { level, lists, fromOldVersion } = exported;
+  if (level && !fitsSecurityLevel(level, currentSecurityLevel())) {
+    // "delete all notes" removes the level too, until the app is set up again
+    const message = localStorage.getItem("securityLevel")
+      ? "settings_Dialog_ImportWrongLevel"
+      : "settings_Dialog_ImportNoLevel";
+    alert(`${t(message)}\n${levelName(level, t)}`);
+    return;
+  }
+  if (fromOldVersion && lists.length > 0 && !window.confirm(t("settings_Dialog_ImportOldFile"))) {
+    return;
+  }
+  await processFileContent(lists, fromOldVersion);
+  alert(t("settings_Dialog_ImportSuccessful"));
+};
+
 export const handleFileChangeTranslation = async (
   event: React.ChangeEvent<HTMLInputElement>,
   t: (key: string) => string
@@ -104,25 +127,7 @@ export const handleFileChangeTranslation = async (
     const fileContent = await readFileContent(file);
     if (!fileContent) return;
 
-    const exported = readExportContent(fileContent);
-    if (!exported) {
-      alert(t("settings_Dialog_ImportInvalidFile"));
-      return;
-    }
-    const { level, lists, fromOldVersion } = exported;
-    if (level && !fitsSecurityLevel(level, currentSecurityLevel())) {
-      // "delete all notes" removes the level too, until the app is set up again
-      const message = localStorage.getItem("securityLevel")
-        ? "settings_Dialog_ImportWrongLevel"
-        : "settings_Dialog_ImportNoLevel";
-      alert(`${t(message)}\n${levelName(level, t)}`);
-      return;
-    }
-    if (fromOldVersion && lists.length > 0 && !window.confirm(t("settings_Dialog_ImportOldFile"))) {
-      return;
-    }
-    await processFileContent(lists, fromOldVersion);
-    alert(t("settings_Dialog_ImportSuccessful"));
+    await importContent(fileContent, t);
   } catch (error) {
     logError("fileHandler::handleFileChangeTranslation: Error processing file", error);
   }

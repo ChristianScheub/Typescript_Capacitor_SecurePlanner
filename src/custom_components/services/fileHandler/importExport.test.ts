@@ -291,7 +291,7 @@ describe("export and import", () => {
 
     await importFile(content);
 
-    expect(localStorage.length).toBe(0);
+    expect(localStorage).toHaveLength(0);
     expect(alerts).toEqual([
       "settings_Dialog_ImportNoLevel\nwelcomeScreen4_Option2",
     ]);

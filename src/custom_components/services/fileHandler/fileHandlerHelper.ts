@@ -31,7 +31,7 @@ const isPlainList = (text: string): boolean => {
     const data = JSON.parse(text);
     return "title" in data && "content" in data;
   } catch (e) {
-    return false;
+    return false; // not JSON, so no list: the usual case for protected entries
   }
 };
 
@@ -98,6 +98,8 @@ export const readExportContent = (text: string): ExportContent | null => {
   return { level, fromOldVersion, lists };
 };
 
+const SAME_KEY_DERIVATION = new Set([SecurityLevel.High, SecurityLevel.Highest]);
+
 export const fitsSecurityLevel = (
   fileLevel: FileSecurityLevel,
   level: SecurityLevel
@@ -105,9 +107,8 @@ export const fitsSecurityLevel = (
   if (fileLevel === "MediumOrHigh") {
     return level !== SecurityLevel.Low;
   }
-  const high = [SecurityLevel.High, SecurityLevel.Highest]; // same key derivation
-  if (high.includes(fileLevel)) {
-    return high.includes(level);
+  if (SAME_KEY_DERIVATION.has(fileLevel)) {
+    return SAME_KEY_DERIVATION.has(level);
   }
   return fileLevel === level;
 };
