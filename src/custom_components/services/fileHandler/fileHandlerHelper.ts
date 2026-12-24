@@ -35,7 +35,7 @@ const isPlainList = (text: string): boolean => {
   }
 };
 
-const isSecurityLevel = (level: unknown): level is SecurityLevel =>
+export const isSecurityLevel = (level: unknown): level is SecurityLevel =>
   Object.values(SecurityLevel).includes(level as SecurityLevel);
 
 // Anything that is not Low or Medium behaves like High
@@ -67,8 +67,11 @@ export const readExportContent = (text: string): ExportContent | null => {
   const levelEntry = contentOf(SECURITY_LEVEL_ENTRY);
   // Old versions export their settings. One may also pass on a level entry it
   // imported earlier, which says nothing about its own lists.
-  const fromOldVersion =
-    contentOf("securityLevel") !== undefined || !isSecurityLevel(levelEntry);
+  const hasSettings = entries.some(
+    (entry) =>
+      entry.key !== SECURITY_LEVEL_ENTRY && ignoredKeys.includes(entry.key)
+  );
+  const fromOldVersion = hasSettings || !isSecurityLevel(levelEntry);
 
   const candidates = entries.filter(
     (entry) =>

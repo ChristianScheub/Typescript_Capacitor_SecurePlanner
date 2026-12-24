@@ -231,7 +231,9 @@ export const makeReadyForImport = async (
     return decrypted;
   }
 
-  if (containsNotAllowedCharacters(encryptedData)) {
+  // cipher text is plain base64, words like "eval" turn up in it by chance
+  const isBase64 = /^[A-Za-z0-9+/]+={0,2}$/.test(encryptedData);
+  if (!isBase64 && containsNotAllowedCharacters(encryptedData)) {
     alert(t("error_containsNotAllowedCharacters"));
     throw new Error("error_containsNotAllowedCharacters");
   }

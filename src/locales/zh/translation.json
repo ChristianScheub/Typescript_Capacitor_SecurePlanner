@@ -101,6 +101,7 @@
   "error_containsNotAllowedCharacters": "数据包含由于安全措施而不允许的字符。",
   "settings_Dialog_ImportWrongFiletype": "无效文件！从这里导出的文件的数据类型为.txt！",
   "settings_Dialog_ImportWrongLevel": "未导入任何内容。该文件导出时使用的安全级别与当前设置不同。文件的级别：",
+  "settings_Dialog_ImportNoLevel": "未导入任何内容。当前未设置安全级别。请重启应用，选择文件的级别后重新导入。文件的级别：",
   "settings_Dialog_ImportOldFile": "此文件来自旧版本，未注明安全级别。其他级别的清单无法打开。现有清单不会被覆盖，内容不同的清单会作为副本添加。要导入吗？",
   "settings_Dialog_ImportInvalidFile": "未导入任何内容。该文件不是本应用导出的文件，或已损坏。"
 }

@@ -13,6 +13,7 @@ import {
   readExportContent,
   fitsSecurityLevel,
   currentSecurityLevel,
+  isSecurityLevel,
   FileSecurityLevel,
 } from "./fileHandlerHelper";
 import SecurityLevel from "../../enums/SecurityLevel.enum";
@@ -31,9 +32,11 @@ export const buildExportContent = async (): Promise<string> => {
       }
     }
   }
+  // without a stored level the file does not claim one
+  const level = localStorage.getItem("securityLevel");
+  if (!isSecurityLevel(level)) return notes;
   // last, so that older versions have stored all lists before they reach it
-  const level = makeExportValue(currentSecurityLevel());
-  return `${notes} ${SECURITY_LEVEL_ENTRY}*_*_* ${level}*_*_*`;
+  return `${notes} ${SECURITY_LEVEL_ENTRY}*_*_* ${makeExportValue(level)}*_*_*`;
 };
 
 // the names used when the level was chosen
@@ -108,7 +111,11 @@ export const handleFileChangeTranslation = async (
     }
     const { level, lists, fromOldVersion } = exported;
     if (level && !fitsSecurityLevel(level, currentSecurityLevel())) {
-      alert(`${t("settings_Dialog_ImportWrongLevel")}\n${levelName(level, t)}`);
+      // "delete all notes" removes the level too, until the app is set up again
+      const message = localStorage.getItem("securityLevel")
+        ? "settings_Dialog_ImportWrongLevel"
+        : "settings_Dialog_ImportNoLevel";
+      alert(`${t(message)}\n${levelName(level, t)}`);
       return;
     }
     if (fromOldVersion && lists.length > 0 && !window.confirm(t("settings_Dialog_ImportOldFile"))) {

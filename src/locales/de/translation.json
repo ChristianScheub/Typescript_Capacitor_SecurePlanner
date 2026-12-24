@@ -104,6 +104,7 @@
   "error_containsNotAllowedCharacters": "Die Daten enthalten Zeichen, die aufgrund von Sicherheitsmaßnahmen nicht erlaubt sind.",
   "settings_Dialog_ImportWrongFiletype": "Ungültige Datei! Dateien die von hier exportiert wurden, haben .txt als Datentyp!",
   "settings_Dialog_ImportWrongLevel": "Nichts wurde importiert. Die Datei wurde mit einer anderen Sicherheitsstufe exportiert, als hier eingestellt ist. Stufe der Datei:",
+  "settings_Dialog_ImportNoLevel": "Nichts wurde importiert. Zurzeit ist keine Sicherheitsstufe eingestellt. Starte die App neu, wähle die Stufe der Datei und importiere erneut. Stufe der Datei:",
   "settings_Dialog_ImportOldFile": "Diese Datei stammt aus einer älteren Version und nennt keine Sicherheitsstufe. Listen aus einer anderen Stufe lassen sich nicht öffnen. Vorhandene Listen werden nicht überschrieben, abweichende kommen als Kopie dazu. Importieren?",
   "settings_Dialog_ImportInvalidFile": "Nichts wurde importiert. Die Datei ist kein Export dieser App oder ist beschädigt."
 }

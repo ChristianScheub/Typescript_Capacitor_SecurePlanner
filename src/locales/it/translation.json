@@ -101,6 +101,7 @@
   "error_containsNotAllowedCharacters": "I dati contengono caratteri non consentiti a causa delle misure di sicurezza.",
   "settings_Dialog_ImportWrongFiletype": "File non valido! I file esportati da qui sono di tipo .txt!",
   "settings_Dialog_ImportWrongLevel": "Non è stato importato nulla. Il file è stato esportato con un livello di sicurezza diverso da quello impostato qui. Livello del file:",
+  "settings_Dialog_ImportNoLevel": "Non è stato importato nulla. Al momento non è impostato alcun livello di sicurezza. Riavvia l'app, scegli il livello del file e importa di nuovo. Livello del file:",
   "settings_Dialog_ImportOldFile": "Questo file proviene da una versione precedente e non indica un livello di sicurezza. Le liste di un altro livello non possono essere aperte. Le liste esistenti non vengono sovrascritte, quelle diverse vengono aggiunte come copia. Importare?",
   "settings_Dialog_ImportInvalidFile": "Non è stato importato nulla. Il file non è un'esportazione di questa app o è danneggiato."
 }

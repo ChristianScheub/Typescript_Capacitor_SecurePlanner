@@ -102,6 +102,7 @@
   "error_containsNotAllowedCharacters": "The data contains characters that are not allowed due to security measures.",
   "settings_Dialog_ImportWrongFiletype": "Invalid file! Files exported from here have .txt as the data type!",
   "settings_Dialog_ImportWrongLevel": "Nothing was imported. The file was exported with a different security level than the one set here. Level of the file:",
+  "settings_Dialog_ImportNoLevel": "Nothing was imported. No security level is set at the moment. Restart the app, choose the level of the file and import again. Level of the file:",
   "settings_Dialog_ImportOldFile": "This file was created by an older version and does not state a security level. Lists from another level cannot be opened. Existing lists are not overwritten, differing ones are added as a copy. Import?",
   "settings_Dialog_ImportInvalidFile": "Nothing was imported. The file is not an export of this app or is damaged."
 }

@@ -101,6 +101,7 @@
     "error_containsNotAllowedCharacters": "Uppgifterna innehåller tecken som inte är tillåtna på grund av säkerhetsåtgärder.",
     "settings_Dialog_ImportWrongFiletype": "Ogiltig fil! Filer som exporteras härifrån har .txt som datatyp!",
     "settings_Dialog_ImportWrongLevel": "Ingenting importerades. Filen exporterades med en annan säkerhetsnivå än den som är inställd här. Filens nivå:",
+    "settings_Dialog_ImportNoLevel": "Ingenting importerades. Ingen säkerhetsnivå är inställd just nu. Starta om appen, välj filens nivå och importera igen. Filens nivå:",
     "settings_Dialog_ImportOldFile": "Den här filen kommer från en äldre version och anger ingen säkerhetsnivå. Listor från en annan nivå kan inte öppnas. Befintliga listor skrivs inte över, avvikande läggs till som kopia. Importera?",
     "settings_Dialog_ImportInvalidFile": "Ingenting importerades. Filen är inte en export från den här appen eller är skadad."
   }  
