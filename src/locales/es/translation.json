@@ -102,7 +102,7 @@
   "error_containsNotAllowedCharacters": "Los datos contienen caracteres que no están permitidos debido a medidas de seguridad.",
   "settings_Dialog_ImportWrongFiletype": "¡Archivo no válido! ¡Los archivos exportados desde aquí tienen .txt como tipo de datos!",
   "settings_Dialog_ImportWrongLevel": "No se ha importado nada. El archivo se exportó con un nivel de seguridad distinto del configurado aquí. Nivel del archivo:",
-  "settings_Dialog_ImportNoLevel": "No se ha importado nada. En este momento no hay ningún nivel de seguridad configurado. Reinicia la aplicación, elige el nivel del archivo e impórtalo de nuevo. Nivel del archivo:",
+  "settings_Dialog_ImportNoLevel": "No se ha importado nada. En este momento no hay ningún nivel de seguridad configurado. Reinicie la aplicación, elija el nivel del archivo e impórtelo de nuevo. Nivel del archivo:",
   "settings_Dialog_ImportOldFile": "Este archivo es de una versión anterior y no indica un nivel de seguridad. Las listas de otro nivel no se pueden abrir. Las listas existentes no se sobrescriben; las distintas se añaden como copia. ¿Importar?",
   "settings_Dialog_ImportInvalidFile": "No se ha importado nada. El archivo no es una exportación de esta aplicación o está dañado."
 }
