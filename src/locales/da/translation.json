@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"Bemærk, du kan kun importere ToDo-lister uden adgangskode på grund af dine indstillinger!",
   "settings_Dialog_ImportJustOne":"Bemærk, du kan kun importere ToDo-lister med den samme adgangskode på grund af dine indstillinger!",
   "error_containsNotAllowedCharacters": "Dataene indeholder tegn, der ikke er tilladt på grund af sikkerhedsforanstaltninger.",
-  "settings_Dialog_ImportWrongFiletype": "Ugyldig fil! Filer, der eksporteres herfra, har .txt som datatype!"
+  "settings_Dialog_ImportWrongFiletype": "Ugyldig fil! Filer, der eksporteres herfra, har .txt som datatype!",
+  "settings_Dialog_ImportWrongLevel": "Intet blev importeret. Filen blev eksporteret med et andet sikkerhedsniveau end det, der er valgt her. Filens niveau:",
+  "settings_Dialog_ImportOldFile": "Denne fil stammer fra en ældre version og angiver intet sikkerhedsniveau. Lister fra et andet niveau kan ikke åbnes. Eksisterende lister overskrives ikke, afvigende tilføjes som kopi. Importer?",
+  "settings_Dialog_ImportInvalidFile": "Intet blev importeret. Filen er ikke en eksport fra denne app eller er beskadiget."
 }

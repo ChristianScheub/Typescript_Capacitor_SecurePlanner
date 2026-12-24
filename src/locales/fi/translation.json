@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"Huomio, voit tuoda ToDo-listoja ilman salasanaa asetustesi vuoksi!",
   "settings_Dialog_ImportJustOne":"Huomio, voit tuoda ToDo-listoja vain samalla salasanalla asetustesi vuoksi!",
   "error_containsNotAllowedCharacters": "Tiedot sisältävät merkkejä, joita ei sallita turvallisuustoimenpiteiden vuoksi.",
-  "settings_Dialog_ImportWrongFiletype": "Virheellinen tiedosto! Täältä viedyt tiedostot ovat tiedostotyypiltään .txt!"
+  "settings_Dialog_ImportWrongFiletype": "Virheellinen tiedosto! Täältä viedyt tiedostot ovat tiedostotyypiltään .txt!",
+  "settings_Dialog_ImportWrongLevel": "Mitään ei tuotu. Tiedosto on viety eri turvallisuustasolla kuin täällä on valittu. Tiedoston taso:",
+  "settings_Dialog_ImportOldFile": "Tämä tiedosto on vanhemmasta versiosta, eikä siinä ole turvallisuustasoa. Toisen tason listoja ei voi avata. Nykyisiä listoja ei korvata, poikkeavat lisätään kopioina. Tuodaanko?",
+  "settings_Dialog_ImportInvalidFile": "Mitään ei tuotu. Tiedosto ei ole tämän sovelluksen vienti tai se on vioittunut."
 }

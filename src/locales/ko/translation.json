@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"주의, 설정으로 인해 비밀번호 없이 할 일 목록만 가져올 수 있습니다!",
   "settings_Dialog_ImportJustOne":"주의, 설정으로 인해 동일한 비밀번호가 있는 할 일 목록만 가져올 수 있습니다!",
   "error_containsNotAllowedCharacters": "데이터에 보안 조치로 인해 허용되지 않는 문자가 포함되어 있습니다.",
-  "settings_Dialog_ImportWrongFiletype": "잘못된 파일입니다! 여기에서 내보낸 파일의 데이터 유형은 .txt입니다!"
+  "settings_Dialog_ImportWrongFiletype": "잘못된 파일입니다! 여기에서 내보낸 파일의 데이터 유형은 .txt입니다!",
+  "settings_Dialog_ImportWrongLevel": "아무것도 가져오지 않았습니다. 이 파일은 현재 설정과 다른 보안 수준으로 내보낸 파일입니다. 파일의 수준:",
+  "settings_Dialog_ImportOldFile": "이 파일은 이전 버전에서 만들어져 보안 수준이 표시되어 있지 않습니다. 다른 수준의 목록은 열 수 없습니다. 기존 목록은 덮어쓰지 않으며, 내용이 다른 목록은 사본으로 추가됩니다. 가져오시겠습니까?",
+  "settings_Dialog_ImportInvalidFile": "아무것도 가져오지 않았습니다. 이 파일은 이 앱에서 내보낸 파일이 아니거나 손상되었습니다."
 }

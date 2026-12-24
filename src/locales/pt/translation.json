@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"Atenção, você só pode importar listas de tarefas sem senha devido às suas configurações!",
   "settings_Dialog_ImportJustOne":"Atenção, você só pode importar listas de tarefas com a mesma senha devido às suas configurações!",
   "error_containsNotAllowedCharacters": "Os dados contêm caracteres que não são permitidos devido a medidas de segurança.",
-  "settings_Dialog_ImportWrongFiletype": "Arquivo inválido! Os arquivos exportados daqui têm .txt como tipo de dados!"
+  "settings_Dialog_ImportWrongFiletype": "Arquivo inválido! Os arquivos exportados daqui têm .txt como tipo de dados!",
+  "settings_Dialog_ImportWrongLevel": "Nada foi importado. O arquivo foi exportado com um nível de segurança diferente do configurado aqui. Nível do arquivo:",
+  "settings_Dialog_ImportOldFile": "Este arquivo é de uma versão anterior e não informa um nível de segurança. Listas de outro nível não podem ser abertas. As listas existentes não são substituídas; as diferentes são adicionadas como cópia. Importar?",
+  "settings_Dialog_ImportInvalidFile": "Nada foi importado. O arquivo não é uma exportação deste aplicativo ou está danificado."
 }

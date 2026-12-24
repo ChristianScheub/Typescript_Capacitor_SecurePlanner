@@ -153,6 +153,37 @@ export const getDeviceIdHash = async (): Promise<string> => {
   return CryptoJS.SHA256(info.identifier + "securePlanerSecure").toString();
 };
 
+// Outer layer of an export file
+const EXPORT_PASSPHRASE = "securePlanerSecureExport";
+
+export const makeExportValue = (text: string): string =>
+  CryptoJS.AES.encrypt(text, EXPORT_PASSPHRASE).toString();
+
+export const readExportValue = (value: string): string => {
+  try {
+    return CryptoJS.AES.decrypt(value, EXPORT_PASSPHRASE).toString(
+      CryptoJS.enc.Utf8
+    );
+  } catch (e) {
+    return "";
+  }
+};
+
+// What a stored list holds below the device bound layer; Low stores the list itself
+export const readStoredValue = async (stored: string): Promise<string> => {
+  if (localStorage.getItem("securityLevel") === SecurityLevel.Low) {
+    return stored;
+  }
+  try {
+    return CryptoJS.TripleDES.decrypt(
+      stored,
+      await getDeviceIdHash()
+    ).toString(CryptoJS.enc.Utf8);
+  } catch (e) {
+    return "";
+  }
+};
+
 export const makeReadyForExport = async (
   encryptedData: string
 ): Promise<string> => {
@@ -161,7 +192,7 @@ export const makeReadyForExport = async (
   if (noPasswordNeeded) {
     return CryptoJS.AES.encrypt(
       encryptedData,
-      "securePlanerSecureExport"
+      EXPORT_PASSPHRASE
     ).toString();
   }
 
@@ -179,7 +210,7 @@ export const makeReadyForExport = async (
   }
   return CryptoJS.AES.encrypt(
     decryptedDataWithDeviceId,
-    "securePlanerSecureExport"
+    EXPORT_PASSPHRASE
   ).toString();
 };
 
@@ -190,7 +221,7 @@ export const makeReadyForImport = async (
   try {
     decrypted = CryptoJS.AES.decrypt(
       encryptedData,
-      "securePlanerSecureExport"
+      EXPORT_PASSPHRASE
     ).toString(CryptoJS.enc.Utf8);
   } catch (e) {}
 

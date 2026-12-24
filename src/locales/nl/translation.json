@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"Let op, u kunt alleen ToDo-lijsten importeren zonder wachtwoord vanwege uw instellingen!",
   "settings_Dialog_ImportJustOne":"Let op, u kunt alleen ToDo-lijsten importeren met hetzelfde wachtwoord vanwege uw instellingen!",
   "error_containsNotAllowedCharacters": "De gegevens bevatten tekens die niet zijn toegestaan vanwege veiligheidsmaatregelen.",
-  "settings_Dialog_ImportWrongFiletype": "Ongeldig bestand! Bestanden die van hier geëxporteerd zijn, hebben .txt als gegevenstype!"
+  "settings_Dialog_ImportWrongFiletype": "Ongeldig bestand! Bestanden die van hier geëxporteerd zijn, hebben .txt als gegevenstype!",
+  "settings_Dialog_ImportWrongLevel": "Er is niets geïmporteerd. Het bestand is met een ander beveiligingsniveau geëxporteerd dan hier is ingesteld. Niveau van het bestand:",
+  "settings_Dialog_ImportOldFile": "Dit bestand komt uit een oudere versie en vermeldt geen beveiligingsniveau. Lijsten van een ander niveau kunnen niet worden geopend. Bestaande lijsten worden niet overschreven, afwijkende worden als kopie toegevoegd. Importeren?",
+  "settings_Dialog_ImportInvalidFile": "Er is niets geïmporteerd. Het bestand is geen export van deze app of is beschadigd."
 }

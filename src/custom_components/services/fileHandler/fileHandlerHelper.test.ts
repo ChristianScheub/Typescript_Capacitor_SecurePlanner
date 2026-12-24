@@ -69,13 +69,16 @@ describe("fileHandlerHelper", () => {
   describe("processFileContent", () => {
     it("should process the file content and store it in localStorage", async () => {
       // Arrange
-      const content = " note1*_*_* value1*_*_* note2*_*_* value2*_*_*";
+      const lists = [
+        { key: "note1", value: "value1", content: "list1" },
+        { key: "note2", value: "value2", content: "list2" },
+      ];
       (makeReadyForImport as any).mockImplementation((value: any) => Promise.resolve(value));
 
       const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
 
       // Act
-      await processFileContent(content);
+      await processFileContent(lists, false);
 
       // Assert
       expect(setItemSpy).toHaveBeenCalledWith("note1", "value1");

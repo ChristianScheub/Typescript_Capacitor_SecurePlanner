@@ -1,20 +1,29 @@
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { logError } from "../logger/loggerFeatureFlags";
-import { makeReadyForExport } from "../encryptionEngine/encryptionEngine";
+import {
+  makeExportValue,
+  makeReadyForExport,
+} from "../encryptionEngine/encryptionEngine";
 import {
   downloadFile,
   generateFileName,
   readFileContent,
   processFileContent,
+  readExportContent,
+  fitsSecurityLevel,
+  currentSecurityLevel,
+  FileSecurityLevel,
 } from "./fileHandlerHelper";
 import SecurityLevel from "../../enums/SecurityLevel.enum";
+import { ignoredKeys, SECURITY_LEVEL_ENTRY } from "../../config/toIgnoreKeys";
 
-export const handleExportAllClick = async () => {
+// Lists only, settings stay on the device
+export const buildExportContent = async (): Promise<string> => {
   let notes = "";
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key !== null) {
+    if (key !== null && !ignoredKeys.includes(key)) {
       const item = localStorage.getItem(key);
       if (item !== null) {
         const value = await makeReadyForExport(item);
@@ -22,6 +31,22 @@ export const handleExportAllClick = async () => {
       }
     }
   }
+  // last, so that older versions have stored all lists before they reach it
+  const level = makeExportValue(currentSecurityLevel());
+  return `${notes} ${SECURITY_LEVEL_ENTRY}*_*_* ${level}*_*_*`;
+};
+
+// the names used when the level was chosen
+const levelName = (level: FileSecurityLevel, t: (key: string) => string) => {
+  const medium = t("welcomeScreen4_Option2");
+  const high = t("welcomeScreen4_Option3");
+  if (level === SecurityLevel.Low) return t("welcomeScreen4_Option1");
+  if (level === SecurityLevel.Medium) return medium;
+  return level === "MediumOrHigh" ? `${medium}\n${high}` : high;
+};
+
+export const handleExportAllClick = async () => {
+  const notes = await buildExportContent();
 
   try {
     const fileName = generateFileName();
@@ -74,10 +99,23 @@ export const handleFileChangeTranslation = async (
 
   try {
     const fileContent = await readFileContent(file);
-    if (fileContent) {
-      await processFileContent(fileContent);
-      alert(t("settings_Dialog_ImportSuccessful"));
+    if (!fileContent) return;
+
+    const exported = readExportContent(fileContent);
+    if (!exported) {
+      alert(t("settings_Dialog_ImportInvalidFile"));
+      return;
     }
+    const { level, lists, fromOldVersion } = exported;
+    if (level && !fitsSecurityLevel(level, currentSecurityLevel())) {
+      alert(`${t("settings_Dialog_ImportWrongLevel")}\n${levelName(level, t)}`);
+      return;
+    }
+    if (fromOldVersion && lists.length > 0 && !window.confirm(t("settings_Dialog_ImportOldFile"))) {
+      return;
+    }
+    await processFileContent(lists, fromOldVersion);
+    alert(t("settings_Dialog_ImportSuccessful"));
   } catch (error) {
     logError("fileHandler::handleFileChangeTranslation: Error processing file", error);
   }

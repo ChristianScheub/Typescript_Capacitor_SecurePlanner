@@ -3,6 +3,8 @@ import { logError } from "../logger/loggerFeatureFlags";
 import {
   readFileContent,
   processFileContent,
+  readExportContent,
+  fitsSecurityLevel,
 } from "./fileHandlerHelper";
 import SecurityLevel from "../../enums/SecurityLevel.enum";
 import {
@@ -17,8 +19,16 @@ vi.mock("../encryptionEngine/encryptionEngine");
 vi.mock("./fileHandlerHelper");
 
 describe("fileHandler", () => {
+  const lists = [{ key: "1", value: "value", content: "content" }];
+
   beforeEach(() => {
     vi.clearAllMocks();
+    (readExportContent as any).mockReturnValue({
+      level: SecurityLevel.High,
+      lists,
+      fromOldVersion: false,
+    });
+    (fitsSecurityLevel as any).mockReturnValue(true);
   });
 
   describe("handleFileChangeTranslation", () => {
@@ -77,7 +87,7 @@ describe("fileHandler", () => {
 
       // Assert
       expect(readFileContent).toHaveBeenCalled();
-      expect(processFileContent).toHaveBeenCalledWith("file content");
+      expect(processFileContent).toHaveBeenCalledWith(lists, false);
       expect(alertMock).toHaveBeenCalledWith(
         "settings_Dialog_ImportSuccessful"
       );
@@ -144,7 +154,7 @@ describe("fileHandler", () => {
       // Assert
       expect(window.confirm).toHaveBeenCalledTimes(1);
       expect(readFileContent).toHaveBeenCalled();
-      expect(processFileContent).toHaveBeenCalledWith("file content");
+      expect(processFileContent).toHaveBeenCalledWith(lists, false);
 
       confirmMock.mockRestore();
     });

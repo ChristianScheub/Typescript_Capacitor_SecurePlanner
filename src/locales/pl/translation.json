@@ -99,5 +99,8 @@
   "settings_Dialog_ImportNoPass":"Uwaga, możesz importować tylko listy zadań bez hasła ze względu na swoje ustawienia!",
   "settings_Dialog_ImportJustOne":"Uwaga, możesz importować tylko listy zadań z tym samym hasłem ze względu na swoje ustawienia!",
   "error_containsNotAllowedCharacters": "Dane zawierają znaki, które nie są dozwolone ze względu na środki bezpieczeństwa.",
-  "settings_Dialog_ImportWrongFiletype": "Nieprawidłowy plik! Pliki eksportowane stąd mają typ danych .txt!"
+  "settings_Dialog_ImportWrongFiletype": "Nieprawidłowy plik! Pliki eksportowane stąd mają typ danych .txt!",
+  "settings_Dialog_ImportWrongLevel": "Niczego nie zaimportowano. Plik wyeksportowano z innym poziomem bezpieczeństwa niż ustawiony tutaj. Poziom pliku:",
+  "settings_Dialog_ImportOldFile": "Ten plik pochodzi ze starszej wersji i nie podaje poziomu bezpieczeństwa. List z innego poziomu nie da się otworzyć. Istniejące listy nie zostaną nadpisane, różniące się zostaną dodane jako kopie. Importować?",
+  "settings_Dialog_ImportInvalidFile": "Niczego nie zaimportowano. Plik nie jest eksportem z tej aplikacji lub jest uszkodzony."
 }
