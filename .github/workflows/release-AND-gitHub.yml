@@ -20,13 +20,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: Derive version (tag must match package.json)
+        run: node scripts/ciVersion.js
 
       - name: Install dependencies
         run: npm install
