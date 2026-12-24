@@ -582,7 +582,7 @@
     "path": "node_modules/@xmldom/xmldom",
     "licenseFile": "node_modules/@xmldom/xmldom/LICENSE"
   },
-  "Secure-Planner@1.8.0": {
+  "Secure-Planner@1.8.1": {
     "licenses": "UNLICENSED",
     "private": true,
     "path": ".",
