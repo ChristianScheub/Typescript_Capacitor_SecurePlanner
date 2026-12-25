@@ -1,0 +1,110 @@
+name: Build, Sign & Deploy the Trial to Google Play
+
+# Secure Planner Trial (de.scheub.trialSecurePlaner): the same code as the paid app,
+# built with VITE_TRIAL=true. Started by hand only; uploads to the internal track.
+#
+# Repository secrets to add (Settings > Secrets and variables > Actions):
+#   TRIAL_KEYSTORE_BASE64    upload keystore of the trial app, base64 encoded
+#   TRIAL_KEYSTORE_PASSWORD  password of that keystore
+#   TRIAL_KEY_ALIAS          alias of the upload key inside it
+#   TRIAL_KEY_PASSWORD       password of that key
+# PLAY_SERVICE_ACCOUNT_JSON is shared with the paid app; its service account needs
+# the right to release the trial app in the Play Console.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-sign-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VITE_TRIAL: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # first, so that a missing or wrong key fails within seconds
+      - name: Check the trial upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TRIAL_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret TRIAL_${name} is missing"
+              exit 1
+            fi
+          done
+          # anything that is not base64 (line breaks, a copied prompt character) is dropped
+          printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/trial.keystore"
+          FINGERPRINT=$(keytool -list -v -keystore "$RUNNER_TEMP/trial.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | grep -m1 'SHA1:' | awk '{print $2}')
+          echo "Upload key SHA-1: $FINGERPRINT"
+          case "$FINGERPRINT" in
+            0B:C4:C4:BD:*) ;;
+            *) echo "::error::This is not the upload key of the trial app (expected SHA-1 0B:C4:C4:BD...)"; exit 1 ;;
+          esac
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Derive version from package.json
+        run: node scripts/ciVersion.js
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      # VERSION_CODE / VERSION_NAME come from scripts/ciVersion.js via $GITHUB_ENV
+      - name: Build AAB (release)
+        working-directory: android
+        run: ./gradlew bundleRelease
+
+      - name: Make sure the bundle is the trial
+        run: |
+          unzip -p android/app/build/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml | grep -a -q 'de.scheub.trialSecurePlaner' \
+            || { echo "::error::The bundle does not carry the trial application id"; exit 1; }
+
+      - name: Sign AAB
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
+        run: |
+          jarsigner \
+            -sigalg SHA256withRSA \
+            -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/trial.keystore" \
+            -storepass:env KEYSTORE_PASSWORD \
+            -keypass:env KEY_PASSWORD \
+            android/app/build/outputs/bundle/release/app-release.aab \
+            "$KEY_ALIAS"
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: de.scheub.trialSecurePlaner
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          tracks: internal
+          status: completed
