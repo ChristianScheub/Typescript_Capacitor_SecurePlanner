@@ -30,17 +30,22 @@ https://github.com/ChristianScheub/Typescript_Capacitor_SecurePlanner/actions/wo
 → „Run workflow“ → Haken bei `dry_run` → „Run workflow“.
 
 Er prüft die Secrets und den Schlüssel, baut, signiert und lädt nichts hoch. Fehlt ein Secret oder ist es der
-falsche Schlüssel, steht das als Meldung oben im Lauf. Ob das Dienstkonto das Recht hat, zeigt erst der
+falsche Schlüssel, steht das als Meldung oben im Lauf. **Bestanden ist der Probelauf erst ohne Warnung**: Fehlt
+ein Secret, bleibt er grün, prüft und signiert aber nichts. Ob das Dienstkonto das Recht hat, zeigt erst der
 echte Lauf.
 
 ## 3. Release setzen (nur als Markierung)
 
 Die Version kommt aus `package.json`, die Pipeline braucht kein Release. Wer eines anlegen will:
-Tag `trial-v1.8.1` auf `main`.
+Tag `trial-v1.8.1` auf `main`, ohne den Haken „Set as the latest release“ (sonst verdrängt es das Release
+der Bezahl-App).
 
 **Kein Tag, der mit `v` beginnt:** Das startet die Workflows der Bezahl-App, der GitHub-APK und von iOS.
 
 ## 4. Pipeline starten
+
+Vorher in der Play Console bei der Trial unter „Veröffentlichungsübersicht“ nachsehen, ob dort andere
+Änderungen offen sind: Der Upload kann sie mit zur Prüfung einreichen.
 
 Dieselbe Seite wie beim Probelauf → „Run workflow“, `dry_run` **nicht** angehakt. Der Lauf lädt in den Track
 `internal` (interner Test).
@@ -52,7 +57,8 @@ Export). Erst dann selbst in die Produktion befördern.
 
 ## Falls etwas klemmt
 
-- **„versionCode has already been used“:** im Feld `version_code` eine höhere Zahl eintragen (z. B. `10802`).
+- **„versionCode has already been used“:** im Feld `version_code` eine höhere Zahl eintragen (z. B. `10802`). Die Zahl ist dann für die Trial
+  verbraucht; `10802` wäre auch der Code von Version 1.8.2, die bräuchte dann wieder eine höhere von Hand.
 - **„Changes cannot be sent for review automatically“:** im Upload-Schritt `changesNotSentForReview: true` ergänzen.
-- **Nur der Upload scheitert:** Das signierte Bundle hängt 7 Tage am Lauf („Artifacts“) und lässt sich von Hand
-  hochladen.
+- **Nur der Upload scheitert:** Das signierte Bundle hängt 7 Tage am Lauf („Artifacts“) als ZIP; entpacken und die
+  `.aab` von Hand hochladen.
