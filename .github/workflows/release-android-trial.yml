@@ -42,7 +42,11 @@ jobs:
           done
           # anything that is not base64 (line breaks, a copied prompt character) is dropped
           printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/trial.keystore"
-          FINGERPRINT=$(keytool -list -v -keystore "$RUNNER_TEMP/trial.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | grep -m1 'SHA1:' | awk '{print $2}')
+          if ! LISTING=$(keytool -list -v -keystore "$RUNNER_TEMP/trial.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" 2>&1); then
+            echo "::error::The keystore cannot be opened, check TRIAL_KEYSTORE_BASE64, TRIAL_KEYSTORE_PASSWORD and TRIAL_KEY_ALIAS"
+            exit 1
+          fi
+          FINGERPRINT=$(printf '%s\n' "$LISTING" | grep -m1 'SHA1:' | awk '{print $2}')
           echo "Upload key SHA-1: $FINGERPRINT"
           case "$FINGERPRINT" in
             0B:C4:C4:BD:*) ;;
