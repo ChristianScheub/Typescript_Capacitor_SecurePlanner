@@ -4,7 +4,8 @@ android {
     namespace "de.scheub.securePlaner"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "de.scheub.securePlaner"
+        // The trial is the same app under its own id. VITE_TRIAL also switches the web app (featureFlags.ts).
+        applicationId System.getenv("VITE_TRIAL") == "true" ? "de.scheub.trialSecurePlaner" : "de.scheub.securePlaner"
         minSdk rootProject.ext.minSdkVersion
         targetSdk rootProject.ext.targetSdkVersion
         // CI sets VERSION_CODE / VERSION_NAME from package.json (scripts/ciVersion.js);
