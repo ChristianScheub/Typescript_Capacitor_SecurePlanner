@@ -2,6 +2,7 @@ name: Build, Sign & Deploy the Trial to Google Play
 
 # Secure Planner Trial (de.scheub.trialSecurePlaner): the same code as the paid app,
 # built with VITE_TRIAL=true. Started by hand only; uploads to the internal track.
+# Step by step (German): docs/trial-release.md
 #
 # Repository secrets to add (Settings > Secrets and variables > Actions):
 #   TRIAL_KEYSTORE_BASE64    upload keystore of the trial app, base64 encoded
@@ -14,6 +15,10 @@ name: Build, Sign & Deploy the Trial to Google Play
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: 'Build and check only, upload nothing. Also works without the secrets.'
+        type: boolean
+        default: false
       version_code:
         description: 'versionCode for another upload of the same version (empty: from package.json). Play takes each code once.'
         required: false
@@ -31,22 +36,35 @@ jobs:
         uses: actions/checkout@v4
 
       # first, so that a missing or wrong key fails within seconds
-      - name: Check the trial upload key
+      - name: Check the secrets and the trial upload key
+        id: key
         env:
-          KEYSTORE_BASE64: ${{ secrets.TRIAL_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
+          TRIAL_KEYSTORE_BASE64: ${{ secrets.TRIAL_KEYSTORE_BASE64 }}
+          TRIAL_KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
+          TRIAL_KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
+          TRIAL_KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          level=error
+          if [ "$DRY_RUN" = "true" ]; then level=warning; fi
+          missing=0
+          for name in TRIAL_KEYSTORE_BASE64 TRIAL_KEYSTORE_PASSWORD TRIAL_KEY_ALIAS TRIAL_KEY_PASSWORD PLAY_SERVICE_ACCOUNT_JSON; do
             if [ -z "${!name}" ]; then
-              echo "::error::Secret TRIAL_${name} is missing"
-              exit 1
+              echo "::${level}::Secret $name is missing"
+              missing=1
             fi
           done
+          if [ "$missing" = 1 ]; then
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "Dry run: building without signing."
+              exit 0
+            fi
+            exit 1
+          fi
           # anything that is not base64 (line breaks, a copied prompt character) is dropped
-          printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/trial.keystore"
-          if ! LISTING=$(keytool -list -v -keystore "$RUNNER_TEMP/trial.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" 2>&1); then
+          printf '%s' "$TRIAL_KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/trial.keystore"
+          if ! LISTING=$(keytool -list -v -keystore "$RUNNER_TEMP/trial.keystore" -storepass:env TRIAL_KEYSTORE_PASSWORD -alias "$TRIAL_KEY_ALIAS" 2>&1); then
             echo "::error::The keystore cannot be opened, check TRIAL_KEYSTORE_BASE64, TRIAL_KEYSTORE_PASSWORD and TRIAL_KEY_ALIAS"
             exit 1
           fi
@@ -56,6 +74,7 @@ jobs:
             0B:C4:C4:BD:*) ;;
             *) echo "::error::This is not the upload key of the trial app (expected SHA-1 0B:C4:C4:BD...)"; exit 1 ;;
           esac
+          echo "sign=true" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -103,22 +122,24 @@ jobs:
             || { echo "::error::The bundle does not carry the trial application id"; exit 1; }
 
       - name: Sign AAB
+        if: steps.key.outputs.sign == 'true'
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
+          TRIAL_KEYSTORE_PASSWORD: ${{ secrets.TRIAL_KEYSTORE_PASSWORD }}
+          TRIAL_KEY_ALIAS: ${{ secrets.TRIAL_KEY_ALIAS }}
+          TRIAL_KEY_PASSWORD: ${{ secrets.TRIAL_KEY_PASSWORD }}
         run: |
           jarsigner \
             -sigalg SHA256withRSA \
             -digestalg SHA-256 \
             -keystore "$RUNNER_TEMP/trial.keystore" \
-            -storepass:env KEYSTORE_PASSWORD \
-            -keypass:env KEY_PASSWORD \
+            -storepass:env TRIAL_KEYSTORE_PASSWORD \
+            -keypass:env TRIAL_KEY_PASSWORD \
             android/app/build/outputs/bundle/release/app-release.aab \
-            "$KEY_ALIAS"
+            "$TRIAL_KEY_ALIAS"
 
       # for an upload by hand in the Play Console if only the next step fails
       - name: Keep the signed bundle
+        if: steps.key.outputs.sign == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: secure-planner-trial
@@ -126,6 +147,7 @@ jobs:
           retention-days: 7
 
       - name: Upload to Google Play
+        if: ${{ !inputs.dry_run }}
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
