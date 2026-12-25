@@ -13,6 +13,10 @@ name: Build, Sign & Deploy the Trial to Google Play
 
 on:
   workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode for another upload of the same version (empty: from package.json). Play takes each code once.'
+        required: false
 
 jobs:
   build-sign-deploy:
@@ -67,6 +71,15 @@ jobs:
       - name: Derive version from package.json
         run: node scripts/ciVersion.js
 
+      # a second trial upload must not need a new version, which would also release the paid app
+      - name: Use the versionCode given by hand
+        if: inputs.version_code != ''
+        env:
+          GIVEN: ${{ inputs.version_code }}
+        run: |
+          [[ "$GIVEN" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "::error::version_code must be a positive number"; exit 1; }
+          echo "VERSION_CODE=$GIVEN" >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: npm ci
 
@@ -103,6 +116,14 @@ jobs:
             -keypass:env KEY_PASSWORD \
             android/app/build/outputs/bundle/release/app-release.aab \
             "$KEY_ALIAS"
+
+      # for an upload by hand in the Play Console if only the next step fails
+      - name: Keep the signed bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-planner-trial
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
 
       - name: Upload to Google Play
         uses: r0adkll/upload-google-play@v1
